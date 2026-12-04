@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farid Tahirov</title>
+  <meta name="description" content="Farid Tahirov, first-year computer science student at ADA University in Baku. Projects, background, and a résumé you can drive through.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/home-hero.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="site-header" data-include="header"></header>
+
+  <main id="main">
+    <section class="page hero" aria-labelledby="hero-name">
+      <div class="hero__photo">
+        <img src="assets/img/profile/photo-placeholder.svg" alt="Portrait of Farid Tahirov" width="400" height="500">
+      </div>
+
+      <div class="hero__text">
+        <h1 class="hero__name" id="hero-name"><span>Farid</span> <span>Tahirov</span></h1>
+        <p class="lead">I'm a first-year computer science student at ADA University in Baku.</p>
+        <p>I like math and algorithms, and when I solve a problem I usually look for a shorter way than the standard one. This semester I programmed a robot to follow a strip of black tape, prepared an Hour of Code lesson for 7th and 8th graders, and built this website.</p>
+        <div class="hero__actions">
+          <a class="button" href="projects.html">See my projects</a>
+          <a class="button button--plain" href="resume-game.html">Drive through my résumé</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The robot drives along this tape once when the page loads (see home-hero.js) -->
+    <svg class="hero-track" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="sensor-glow">
+          <stop offset="0" stop-color="#e0262c" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#e0262c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path class="hero-track__tape" d="M-60 118 C 160 122, 300 44, 520 52 S 820 132, 1010 104 S 1290 34, 1500 58"/>
+      <g class="hero-track__robot" transform="translate(-200 0)">
+        <circle cx="36" cy="0" r="18" fill="url(#sensor-glow)"/>
+        <rect x="-20" y="-31" width="32" height="10" rx="3" fill="#000"/>
+        <rect x="-20" y="21" width="32" height="10" rx="3" fill="#000"/>
+        <rect x="-32" y="-22" width="60" height="44" rx="6" fill="#f3f4f1" stroke="#000" stroke-width="2.5"/>
+        <rect x="-24" y="-12" width="18" height="24" rx="2" fill="#b9c3a3" stroke="#000" stroke-width="1.5"/>
+        <rect x="2" y="-6" width="12" height="12" rx="2" fill="#545c60"/>
+        <rect x="27" y="-7" width="11" height="14" rx="1.5" fill="#000"/>
+        <circle cx="34" cy="0" r="2.6" fill="#e0262c"/>
+      </g>
+    </svg>
+
+    <section class="page home-work" aria-labelledby="work-title">
+      <h2 id="work-title">This semester</h2>
+      <ol class="rail home-work__list">
+        <li class="stop" data-marker="1">
+          <h3><a href="projects.html#project-1">Project 1</a></h3>
+          <p>Details and photos are on the way.</p>
+        </li>
+        <li class="stop" data-marker="2">
+          <h3><a href="projects.html#project-2">Project 2: Hour of Code</a></h3>
+          <p>An AI lesson for 7th and 8th graders at an ordinary school in Baku, planned for one laptop and no projector.</p>
+        </li>
+        <li class="stop" data-marker="3">
+          <h3><a href="projects.html#project-3">Project 3: Robotics</a></h3>
+          <p>A LEGO EV3 robot that follows black tape with one color sensor and a PID controller.</p>
+        </li>
+        <li class="stop" data-marker="4">
+          <h3><a href="projects.html#project-4">Project 4: This website</a></h3>
+          <p>Plain HTML, CSS and JavaScript, plus a game where you drive through my résumé.</p>
+        </li>
+        <li class="stop">
+          <h3><a href="projects.html#research">Research: can AI spot inconsistencies in data?</a></h3>
+          <p>Statistical, rule-based and LLM methods compared on the same kind of errors.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-include="footer"></footer>
+</body>
+</html>

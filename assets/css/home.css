@@ -1,0 +1,99 @@
+/* Home page */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--space-l) clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: var(--space-l) var(--space-s);
+}
+
+.hero__photo {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+
+.hero__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--surface);
+  border: 3px solid var(--tape);
+}
+
+/* a strip of marker tape holding the photo to the floor */
+.hero__photo::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 22%;
+  width: 40%;
+  height: 28px;
+  background: var(--marker);
+  opacity: 0.9;
+  transform: rotate(-4deg);
+}
+
+.hero__name {
+  margin-bottom: 0.35em;
+  font-size: var(--step-hero);
+  font-weight: 860;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.hero__name span {
+  display: block;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+.hero-track {
+  width: 100%;
+  height: clamp(110px, 13vw, 168px);
+}
+
+.hero-track__tape {
+  fill: none;
+  stroke: var(--tape);
+  stroke-width: 22;
+}
+
+.home-work {
+  padding-top: var(--space-l);
+}
+
+.home-work__list {
+  margin: var(--space-l) 0 0;
+  list-style: none;
+}
+
+.home-work__list .stop + .stop {
+  margin-top: var(--space-l);
+}
+
+.home-work__list h3 {
+  margin-bottom: 0.25em;
+}
+
+.home-work__list p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__photo {
+    justify-self: start;
+    max-width: 240px;
+  }
+}
