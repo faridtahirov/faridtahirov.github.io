@@ -2,7 +2,7 @@
 
 My personal website, made as the individual project (Project 4) of SITE 1101, Principles of Information Systems, at ADA University, fall 2026.
 
-**Live site:** https://YOUR-GITHUB-USERNAME.github.io
+**Live site:** https://faridtahirov.github.io
 
 ## Pages
 

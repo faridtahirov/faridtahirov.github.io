@@ -6,8 +6,8 @@ window.SITE_CONFIG = {
   name: "Farid Tahirov",
 
   // GitHub username and the repository that holds this site
-  githubUser: "YOUR-GITHUB-USERNAME",
-  repoName: "YOUR-GITHUB-USERNAME.github.io",
+  githubUser: "faridtahirov",
+  repoName: "faridtahirov.github.io",
 
   // Optional link, leave empty to hide it
   linkedin: ""
