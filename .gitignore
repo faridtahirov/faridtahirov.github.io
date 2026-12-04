@@ -1,0 +1,8 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies (the site itself has none)
+node_modules/

@@ -1,0 +1,57 @@
+/*
+  Design tokens.
+  Every colour, size and font on the site comes from here, so changing
+  the look means editing this one file.
+
+  The palette is taken from the robotics lab where our EV3 ran:
+  grey floor tiles, black electrical tape, yellow marker tape,
+  the red light of the color sensor and the green-grey EV3 screen.
+*/
+:root {
+  /* Colors */
+  --floor: #e2e4df;        /* page background: lab floor */
+  --floor-seam: #d6d9d2;   /* thin lines between floor tiles */
+  --surface: #f3f4f1;      /* panels that sit on the floor */
+  --tape: #000000;         /* black tape, headings */
+  --ink: #23292b;          /* body text */
+  --ink-soft: #545c60;     /* secondary text, captions */
+  --marker: #ffd100;       /* yellow marker tape: only for things you can click or scan */
+  --marker-deep: #e2b600;
+  --sensor: #e0262c;       /* the robot's sensor light, used only on the robot */
+  --lcd: #b9c3a3;          /* EV3 screen, used only in the game */
+  --lcd-ink: #1f2719;
+
+  /* Type */
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-lcd: "VT323", "Courier New", monospace;
+
+  --step--1: 0.875rem;                               /* 14px: captions */
+  --step-0: 1.0625rem;                               /* 17px: body */
+  --step-1: 1.3125rem;                               /* 21px: lead text, small headings */
+  --step-2: clamp(1.5rem, 1.25rem + 1vw, 1.75rem);   /* 24-28px */
+  --step-3: clamp(1.875rem, 1.4rem + 2vw, 2.375rem); /* 30-38px */
+  --step-4: clamp(2.375rem, 1.6rem + 3.4vw, 3.25rem);/* 38-52px */
+  --step-hero: clamp(2.75rem, 1.2rem + 6.4vw, 6.25rem);
+
+  --wide: 125%;            /* font-stretch for headings */
+  --semi-wide: 112%;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --page: 72rem;           /* max width of the page */
+  --measure: 38rem;        /* comfortable line length for reading (about 70 characters) */
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* The tape rail on inner pages */
+  --tape-w: 14px;
+  --marker-size: 30px;
+
+  --radius: 3px;
+}
