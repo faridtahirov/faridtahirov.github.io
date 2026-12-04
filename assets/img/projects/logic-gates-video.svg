@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="'Helvetica Neue', Arial, sans-serif">
+  <title>Breadboard with AND, OR and NOT gates</title>
+  <defs>
+    <pattern id="holes" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect x="6" y="6" width="4" height="4" rx="1" fill="#b8bdb5"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="#e2e4df"/>
+
+  <!-- breadboard -->
+  <rect x="40" y="48" width="560" height="264" rx="8" fill="#f6f6f3" stroke="#000" stroke-width="2"/>
+  <rect x="56" y="64" width="528" height="32" fill="url(#holes)"/>
+  <rect x="56" y="112" width="528" height="64" fill="url(#holes)"/>
+  <rect x="56" y="200" width="528" height="64" fill="url(#holes)"/>
+  <rect x="56" y="272" width="528" height="24" fill="url(#holes)"/>
+  <rect x="48" y="184" width="544" height="8" fill="#e2e4df"/>
+
+  <!-- three little circuits: wires, transistor, LED -->
+  <g stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M110 72 V 140 H 150" stroke="#e0262c"/>
+    <path d="M150 140 V 230" stroke="#000"/>
+    <path d="M290 72 V 130 H 330 M 290 72 V 150 H 350" stroke="#e0262c"/>
+    <path d="M340 140 V 230" stroke="#000"/>
+    <path d="M470 72 V 140 H 510" stroke="#e0262c"/>
+    <path d="M510 140 V 230" stroke="#000"/>
+  </g>
+  <g fill="#23292b">
+    <path d="M140 150 h20 v12 a10 10 0 0 1 -20 0 z"/>
+    <path d="M320 150 h20 v12 a10 10 0 0 1 -20 0 z"/>
+    <path d="M350 150 h20 v12 a10 10 0 0 1 -20 0 z"/>
+    <path d="M500 150 h20 v12 a10 10 0 0 1 -20 0 z"/>
+  </g>
+  <g stroke="#000" stroke-width="2">
+    <circle cx="150" cy="240" r="13" fill="#b8bdb5"/>
+    <circle cx="340" cy="240" r="13" fill="#ffd100"/>
+    <circle cx="510" cy="240" r="13" fill="#b8bdb5"/>
+  </g>
+  <g font-size="18" font-weight="700" fill="#000" text-anchor="middle">
+    <text x="150" y="290">AND</text>
+    <text x="340" y="290">OR</text>
+    <text x="510" y="290">NOT</text>
+  </g>
+
+  <!-- play button -->
+  <circle cx="320" cy="180" r="44" fill="#000" fill-opacity="0.88"/>
+  <path d="M306 158 L 340 180 L 306 202 z" fill="#ffd100"/>
+</svg>
