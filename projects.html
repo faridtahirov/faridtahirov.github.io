@@ -20,7 +20,7 @@
   <main id="main" class="page">
     <section class="page-intro">
       <h1>Projects</h1>
-      <p class="lead">The four projects of SITE 1101 (Principles of Information Systems), fall 2026, in the order the course set them, and one research project.</p>
+      <p class="lead">The four projects of SITE 1101 (Principles of Information Systems), fall 2026, in the order the course set them, and two research papers.</p>
     </section>
 
     <div class="rail projects">
@@ -127,22 +127,46 @@ motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
         </div>
       </article>
 
-      <!-- Research -->
+      <!-- Research 1 -->
       <article class="stop project" id="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research: can AI spot inconsistencies in data?</h2>
-        <p class="project__summary">Three ways of finding records that don't add up, compared side by side.</p>
+        <h2 id="research-title">Research: can AI detect inconsistent data?</h2>
+        <p class="project__summary">Statistical, rule-based and LLM approaches compared side by side. Presented at an international conference.</p>
         <dl class="project__meta">
-          <div><dt>Methods</dt><dd>Statistical, rule-based, LLM</dd></div>
-          <div><dt>Presented as</dt><dd>13 slides, November 2026</dd></div>
+          <div><dt>Paper</dt><dd>Can AI Detect Inconsistent Data? Statistical, Rule-Based, and LLM Approaches</dd></div>
+          <div><dt>Presented at</dt><dd>14th International New York Conference on Evolving Trends in Interdisciplinary Research &amp; Practices, November 12–15, 2026 (online)</dd></div>
         </dl>
         <div class="project__body">
           <div class="project__text">
             <p>Real datasets are full of records that contradict themselves: a delivery date before the order date, a price ten times higher than every similar item, a product filed under the wrong category. My question is how well different methods catch them.</p>
             <p>I compare three approaches. Statistical checks flag values that are far from the rest. Rule-based checks test every record against rules written in advance. Large language models read a record and judge whether it makes sense, which can catch errors nobody wrote a rule for.</p>
+            <p>I gave it as an oral presentation, online, at a conference in New York in November 2026. <a href="assets/img/certificates/new-york-conference-2026.webp">See the certificate.</a></p>
           </div>
           <figure class="project__figure">
             <img src="assets/img/projects/data-inconsistencies.svg" alt="Table of five orders with three flagged cells: a delivery date before the order date, a price ten times higher than the rest, and a winter jacket listed as fruit." width="640" height="272" loading="lazy">
             <figcaption>A made-up example of the three kinds of errors, and the kind of check that is built to notice each one.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Research 2 -->
+      <article class="stop project" id="research-cybersecurity" aria-labelledby="cyber-title">
+        <h2 id="cyber-title">Research: cybersecurity risks of generative AI</h2>
+        <p class="project__summary">How AI agents change the attack surface, and how organizations and countries respond. Accepted for publication.</p>
+        <dl class="project__meta">
+          <div><dt>Paper</dt><dd>Generative AI and Cybersecurity Risks: Organizational Preparedness, Vulnerabilities, and Mitigation Strategies from an International Perspective</dd></div>
+          <div><dt>Status</dt><dd>Accepted by the <i>Journal of Accounting, Business and Finance Research</i></dd></div>
+          <div><dt>Supervisor</dt><dd>Professor Igbal Guliev, MGIMO University</dd></div>
+        </dl>
+        <div class="project__body">
+          <div class="project__text">
+            <p>AI agents today can read files, browse the web, call tools and run code, so a wrong answer can turn into a real action. The paper looks at what this does to cybersecurity: the technical threats (prompt injection, data poisoning, data leaks, supply-chain attacks), the privacy risks, how ready organizations are, and how different countries regulate it.</p>
+            <p>I used a literature review, an analysis of World Economic Forum survey data, and a comparison of the approaches of the EU, the United States, the United Kingdom and Singapore.</p>
+            <h3>Main finding</h3>
+            <p>There is a readiness gap. 66% of organizations expect AI to have the biggest impact on cybersecurity, but only 37% have a process to check AI tools before they start using them. Small organizations are in the worst position, and fragmented regulation makes compliance harder for everyone.</p>
+          </div>
+          <figure class="project__figure">
+            <img src="assets/img/projects/ai-security-gap.svg" alt="Bar chart: 66% of organizations expect AI to have the biggest security impact, 37% check AI tools before deployment, 69% of small organizations lack adequate safeguards, 76% of CISOs say fragmented rules hurt compliance." width="640" height="330" loading="lazy">
+            <figcaption>The four figures the paper is built around.</figcaption>
           </figure>
         </div>
       </article>
