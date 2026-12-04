@@ -1,0 +1,324 @@
+/*
+  Layout pieces shared by every page:
+  page container, header and navigation, footer, and the tape rail.
+*/
+
+.page {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.page-intro {
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.page-intro h1 {
+  margin-bottom: 0.35em;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: var(--gutter);
+  z-index: 20;
+  padding: 0.5em 1em;
+  font-weight: 700;
+  color: var(--tape);
+  background: var(--marker);
+  border: 2px solid var(--tape);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.site-header__inner {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-block: 1.25rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-stretch: var(--wide);
+  letter-spacing: -0.01em;
+  color: var(--tape);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* a small piece of marker tape in front of the name */
+.wordmark::before {
+  content: "";
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  background: var(--marker);
+  border: 2px solid var(--tape);
+  transform: rotate(-14deg);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  max-width: none;
+}
+
+.site-nav ul a {
+  display: block;
+  padding: 0.45em 0.75em;
+  font-weight: 600;
+  font-stretch: var(--semi-wide);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.site-nav ul a:hover {
+  background: var(--surface);
+}
+
+.site-nav ul a[aria-current="page"] {
+  background: var(--marker);
+  box-shadow: inset 0 0 0 2px var(--tape);
+}
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.4em 0.75em;
+  font-weight: 700;
+  font-stretch: var(--semi-wide);
+  text-decoration: none;
+  border: 2px solid var(--tape);
+  border-radius: var(--radius);
+}
+
+.repo-link:hover {
+  color: var(--floor);
+  background: var(--tape);
+}
+
+.icon {
+  flex: none;
+}
+
+.nav-toggle {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0.4em 0.9em;
+  font: inherit;
+  font-weight: 700;
+  font-stretch: var(--semi-wide);
+  color: var(--tape);
+  background: transparent;
+  border: 2px solid var(--tape);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.nav-toggle[aria-expanded="true"] {
+  background: var(--marker);
+}
+
+@media (max-width: 780px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% - 0.5rem);
+    left: var(--gutter);
+    right: var(--gutter);
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-xs);
+    background: var(--surface);
+    border: 2px solid var(--tape);
+    border-radius: var(--radius);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+  }
+
+  .site-nav ul a {
+    padding: 0.7em 0.8em;
+  }
+
+  .repo-link {
+    justify-content: center;
+    padding: 0.7em 0.8em;
+  }
+}
+
+/* ---------- Footer: where the tape ends ---------- */
+
+.site-footer {
+  margin-top: var(--space-2xl);
+  color: #d4d8d0;
+  background: var(--tape);
+}
+
+.site-footer__inner {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+  padding-block: var(--space-l);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem var(--space-l);
+  align-items: start;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__name {
+  grid-column: 1;
+  font-size: var(--step-1);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  color: #fff;
+}
+
+.site-footer__note {
+  grid-column: 1;
+  font-size: var(--step--1);
+}
+
+.site-footer__links {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding-block: 0.2em;
+  color: #fff;
+  font-weight: 600;
+  text-decoration-color: var(--marker);
+}
+
+.site-footer__copy {
+  grid-column: 1 / -1;
+  margin-top: var(--space-m) !important;
+  font-size: var(--step--1);
+  color: #9aa09a;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--marker);
+}
+
+@media (max-width: 620px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__links {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--space-s);
+  }
+}
+
+/* ---------- Tape rail ----------
+   A strip of black tape down the left side, with a yellow marker
+   at each stop. Used for timelines and the list of projects. */
+
+.rail {
+  --rail-gap: clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+  padding-left: calc(var(--marker-size) + var(--rail-gap));
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--marker-size) - var(--tape-w)) / 2);
+  width: var(--tape-w);
+  background: var(--tape);
+}
+
+.stop {
+  position: relative;
+}
+
+.stop + .stop {
+  margin-top: var(--space-xl);
+}
+
+/* the yellow marker sits on the tape, level with the stop's heading */
+.stop::before {
+  content: attr(data-marker);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * (var(--marker-size) + var(--rail-gap)));
+  width: var(--marker-size);
+  height: var(--marker-size);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 1;
+  color: var(--tape);
+  background: var(--marker);
+  border: 2px solid var(--tape);
+}
+
+@media (max-width: 620px) {
+  .rail {
+    --marker-size: 24px;
+    --tape-w: 10px;
+  }
+
+  .stop::before {
+    font-size: 0.8rem;
+  }
+}
