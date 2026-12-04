@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Farid Tahirov</title>
+  <meta name="description" content="SITE 1101 projects by Farid Tahirov: Hour of Code lesson, EV3 line-following robot, this website, and research on finding inconsistencies in data.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="projects">
+  <header class="site-header" data-include="header"></header>
+
+  <main id="main" class="page">
+    <section class="page-intro">
+      <h1>Projects</h1>
+      <p class="lead">The four projects of SITE 1101 (Principles of Information Systems), fall 2026, in the order the course set them, and one research project.</p>
+    </section>
+
+    <div class="rail projects">
+
+      <!-- Project 1 -->
+      <article class="stop project" id="project-1" data-marker="1" aria-labelledby="p1-title">
+        <h2 id="p1-title">Project 1</h2>
+        <div class="project__body">
+          <div class="project__text">
+            <p>Description coming soon.</p>
+          </div>
+          <figure class="project__figure">
+            <img src="assets/img/projects/project-1-placeholder.svg" alt="Placeholder for Project 1 photos" width="640" height="400" loading="lazy">
+          </figure>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="stop project" id="project-2" data-marker="2" aria-labelledby="p2-title">
+        <h2 id="p2-title">Project 2: Hour of Code</h2>
+        <p class="project__summary">An AI lesson for 7th and 8th graders at an ordinary school in Baku.</p>
+        <dl class="project__meta">
+          <div><dt>Course</dt><dd>SITE 1101, team project</dd></div>
+          <div><dt>Team</dt><dd>Farid, Raul, Yaroslav, Fakhraddin</dd></div>
+          <div><dt>Activity</dt><dd>AI for Oceans by Code.org, from the Hour of AI catalog</dd></div>
+        </dl>
+        <div class="project__body">
+          <div class="project__text">
+            <p>Each team had to find a community and run an Hour of Code there. We chose an ordinary school in Baku, not one of the well-equipped ones, and prepared a one-hour lesson for 7th and 8th graders.</p>
+            <p>The plan changed several times before the lesson. The school has no projector, so the slides went. Then it turned out we could bring only one laptop, so instead of everyone coding at once, the students take turns while the rest follow on the whiteboard. Many of them already know some coding, so we also dropped the games meant for younger kids and made the lesson more serious.</p>
+            <p>Raul and I split the speaking part, in Azerbaijani. Mine covers algorithms, sequence and if/else through one example: a cash machine checking your PIN. Raul continues with loops and variables and then moves to AI: how a model learns from training data, and how bias gets into it. Yaroslav and Fakhraddin help the students at the laptop with AI for Oceans, where you train a model to tell fish from trash.</p>
+            <h3>What I learned</h3>
+            <p>Plan for the room you will actually get. Our first plan assumed a computer for every pair of students. The final one works with one laptop and a whiteboard, and it is simpler because of that.</p>
+          </div>
+          <figure class="project__figure">
+            <img src="assets/img/projects/atm-example.svg" alt="Flowchart of a cash machine: insert card, enter PIN, check if the PIN is correct, then choose amount and take cash, or try again." width="640" height="350" loading="lazy">
+            <figcaption>The cash machine example from my part of the lesson. One machine shows three ideas: sequence, if/else, and a loop.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="stop project" id="project-3" data-marker="3" aria-labelledby="p3-title">
+        <h2 id="p3-title">Project 3: Robotics</h2>
+        <p class="project__summary">A LEGO Mindstorms EV3 robot that follows a black tape line by itself.</p>
+        <dl class="project__meta">
+          <div><dt>Course</dt><dd>SITE 1101, team project</dd></div>
+          <div><dt>Robot</dt><dd>LEGO Mindstorms EV3</dd></div>
+          <div><dt>Code</dt><dd>MakeCode (JavaScript)</dd></div>
+        </dl>
+        <div class="project__body">
+          <div class="project__text">
+            <p>There were two tracks: a closed rectangle, and a harder one with 90-degree corners, junctions and dead ends. Hard-coding the route would only work for one of them, so our robot doesn't know the route at all. It follows the edge of the tape.</p>
+            <p>One color sensor at the front (port 3) measures how much light bounces back from the floor: little from the black tape, a lot from the floor around it. A PID controller compares that number with the value halfway between black and floor and steers the two motors, B on the left and C on the right. When the line disappears at a sharp corner, the robot turns on the spot until it finds it again. We added a gyro sensor on port 2 so that these turns are measured instead of guessed from the wheels.</p>
+            <pre class="code"><code>// the core of the loop, simplified
+light = sensors.color3.light(LightIntensityMode.Reflected)
+error = light - middle
+turn = KP * error + KI * integral + KD * (error - lastError)
+motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
+            <h3>What went wrong</h3>
+            <ul>
+              <li>The first version zigzagged across the tape. The sensor sits far in front of the wheels, so every small turn swings it sideways a lot. We made the steering much softer.</li>
+              <li>Another version spun in full circles right after the start, while calibrating. We changed the calibration to run for a fixed time instead of a fixed angle and put a timeout on every turn.</li>
+              <li>Getting the program onto the brick was a problem of its own. The MakeCode download kept hanging, and at one point the brick didn't show up on the computer at all.</li>
+            </ul>
+          </div>
+          <figure class="project__figure">
+            <img src="assets/img/projects/robot-top-view.svg" alt="Top view of the EV3 robot on black tape, with the color sensor on port 3, motor B on the left wheel, motor C on the right wheel and the gyro sensor on port 2 labeled." width="640" height="420" loading="lazy">
+            <figcaption>Where everything is connected. The sensor follows the left edge of the tape.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="stop project" id="project-4" data-marker="4" aria-labelledby="p4-title">
+        <h2 id="p4-title">Project 4: This website</h2>
+        <p class="project__summary">My personal site, built with an AI assistant and hosted on GitHub Pages.</p>
+        <dl class="project__meta">
+          <div><dt>Course</dt><dd>SITE 1101, individual project</dd></div>
+          <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, no frameworks</dd></div>
+          <div><dt>Code</dt><dd><a data-repo-link href="#">Repository on GitHub</a></dd></div>
+        </dl>
+        <div class="project__body">
+          <div class="project__text">
+            <p>The site you're on. Every page shares one header and footer, written once in a small script, and all colors and sizes live in one file of design tokens. I built it together with an AI assistant, as the course asks, and the full chat is part of my submission.</p>
+            <p>The look comes from the robotics lab: gray floor tiles, black tape, and yellow markers for anything you can click. The <a href="resume-game.html">résumé game</a> reuses the idea of Project 3. You drive a small robot along the tape, and if you switch on autopilot, it follows the edge with the same kind of controller our EV3 used.</p>
+          </div>
+          <figure class="project__figure">
+            <img src="assets/img/projects/website-home.webp" alt="Screenshot of the home page of this website." width="1200" height="750" loading="lazy">
+            <figcaption>The home page.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Research -->
+      <article class="stop project" id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research: can AI spot inconsistencies in data?</h2>
+        <p class="project__summary">Three ways of finding records that don't add up, compared side by side.</p>
+        <dl class="project__meta">
+          <div><dt>Methods</dt><dd>Statistical, rule-based, LLM</dd></div>
+          <div><dt>Presented as</dt><dd>13 slides, November 2026</dd></div>
+        </dl>
+        <div class="project__body">
+          <div class="project__text">
+            <p>Real datasets are full of records that contradict themselves: a delivery date before the order date, a price ten times higher than every similar item, a product filed under the wrong category. My question is how well different methods catch them.</p>
+            <p>I compare three approaches. Statistical checks flag values that are far from the rest. Rule-based checks test every record against rules written in advance. Large language models read a record and judge whether it makes sense, which can catch errors nobody wrote a rule for.</p>
+          </div>
+          <figure class="project__figure">
+            <img src="assets/img/projects/data-inconsistencies.svg" alt="Table of five orders with three flagged cells: a delivery date before the order date, a price ten times higher than the rest, and a winter jacket listed as fruit." width="640" height="272" loading="lazy">
+            <figcaption>A made-up example of the three kinds of errors, and the kind of check that is built to notice each one.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" data-include="footer"></footer>
+</body>
+</html>

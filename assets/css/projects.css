@@ -1,0 +1,96 @@
+/* Projects page */
+
+.projects .stop + .stop {
+  margin-top: var(--space-2xl);
+}
+
+.project {
+  scroll-margin-top: var(--space-m);
+}
+
+.project > h2 {
+  margin-bottom: 0.3em;
+}
+
+.project__summary {
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+  margin: 0 0 var(--space-m);
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--tape);
+  border-bottom: 1px solid #c9cdc5;
+}
+
+.project__meta dt {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.project__meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.project__body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-l) clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.project__text h3 {
+  margin-top: var(--space-m);
+}
+
+.project__text ul {
+  padding-left: 1.2em;
+}
+
+.project__text li + li {
+  margin-top: 0.5em;
+}
+
+.project__figure {
+  margin: 0;
+}
+
+.project__figure img {
+  width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--tape);
+}
+
+.project__figure figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+/* Code sample: light text on black tape */
+.code {
+  margin: var(--space-m) 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #e6e9e2;
+  background: var(--tape);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 900px) {
+  .project__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project__figure {
+    max-width: 40rem;
+  }
+}

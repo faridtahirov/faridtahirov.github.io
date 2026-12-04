@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" font-family="'Helvetica Neue', Arial, sans-serif">
+  <title>The cash machine example from our lesson</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="350" fill="#e2e4df"/>
+
+  <!-- arrows -->
+  <g stroke="#000" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M120 84 V 130"/>
+    <path d="M200 161 H 226"/>
+    <path d="M430 161 H 466"/>
+    <path d="M545 188 V 234"/>
+    <path d="M330 219 V 266"/>
+    <path d="M235 297 H 120 V 192"/>
+  </g>
+
+  <!-- steps -->
+  <g fill="#f3f4f1" stroke="#000" stroke-width="2">
+    <rect x="40" y="30" width="160" height="54" rx="3"/>
+    <rect x="40" y="134" width="160" height="54" rx="3"/>
+    <rect x="470" y="134" width="150" height="54" rx="3"/>
+    <rect x="470" y="238" width="150" height="54" rx="3"/>
+    <rect x="235" y="270" width="190" height="54" rx="3"/>
+  </g>
+  <polygon points="330,103 430,161 330,219 230,161" fill="#ffd100" stroke="#000" stroke-width="2"/>
+
+  <g font-size="16" font-weight="700" fill="#000" text-anchor="middle">
+    <text x="120" y="62">Insert card</text>
+    <text x="120" y="166">Enter PIN</text>
+    <text x="330" y="166">PIN correct?</text>
+    <text x="545" y="166">Choose amount</text>
+    <text x="545" y="270">Take cash</text>
+    <text x="330" y="302">Wrong PIN, try again</text>
+  </g>
+
+  <g font-size="14" fill="#000" text-anchor="middle">
+    <text x="449" y="152">yes</text>
+    <text x="345" y="248" text-anchor="start">no</text>
+  </g>
+
+  <!-- the three ideas -->
+  <g font-size="15" font-style="italic" fill="#545c60">
+    <text x="134" y="112">sequence</text>
+    <text x="330" y="92" text-anchor="middle">if / else</text>
+    <text x="178" y="318" text-anchor="middle">loop</text>
+  </g>
+</svg>

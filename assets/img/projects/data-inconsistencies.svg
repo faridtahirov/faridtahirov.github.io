@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" width="640" height="272" font-family="'Helvetica Neue', Arial, sans-serif">
+  <title>A made-up table with three kinds of inconsistency</title>
+  <rect width="640" height="272" fill="#e2e4df"/>
+
+  <!-- table body -->
+  <rect x="16" y="20" width="520" height="236" fill="#f3f4f1"/>
+
+  <!-- flagged cells -->
+  <g fill="#ffd100">
+    <rect x="376" y="96" width="90" height="40"/>   <!-- delivered before ordered -->
+    <rect x="466" y="136" width="70" height="40"/>  <!-- price far from the rest -->
+    <rect x="76" y="176" width="220" height="40"/>  <!-- jacket filed as fruit -->
+  </g>
+
+  <!-- header strip -->
+  <rect x="16" y="20" width="520" height="36" fill="#000"/>
+
+  <!-- grid -->
+  <g stroke="#cfd3cb" stroke-width="1">
+    <path d="M16 96 H536 M16 136 H536 M16 176 H536 M16 216 H536"/>
+    <path d="M76 56 V256 M206 56 V256 M296 56 V256 M376 56 V256 M466 56 V256"/>
+  </g>
+  <rect x="16" y="20" width="520" height="236" fill="none" stroke="#000" stroke-width="2"/>
+
+  <g font-size="14" font-weight="700" fill="#fff">
+    <text x="26" y="43">Order</text>
+    <text x="86" y="43">Product</text>
+    <text x="216" y="43">Category</text>
+    <text x="306" y="43">Ordered</text>
+    <text x="386" y="43">Delivered</text>
+    <text x="476" y="43">Price</text>
+  </g>
+
+  <g font-size="14.5" fill="#23292b">
+    <text x="26" y="81">1041</text><text x="86" y="81">Apples</text><text x="216" y="81">Fruit</text><text x="306" y="81">2 Oct</text><text x="386" y="81">4 Oct</text><text x="476" y="81">3.50</text>
+    <text x="26" y="121">1042</text><text x="86" y="121">Pears</text><text x="216" y="121">Fruit</text><text x="306" y="121">3 Oct</text><text x="386" y="121" font-weight="700" fill="#000">1 Oct</text><text x="476" y="121">4.10</text>
+    <text x="26" y="161">1043</text><text x="86" y="161">Grapes</text><text x="216" y="161">Fruit</text><text x="306" y="161">4 Oct</text><text x="386" y="161">6 Oct</text><text x="476" y="161" font-weight="700" fill="#000">39.00</text>
+    <text x="26" y="201">1044</text><text x="86" y="201" font-weight="700" fill="#000">Winter jacket</text><text x="216" y="201" font-weight="700" fill="#000">Fruit</text><text x="306" y="201">5 Oct</text><text x="386" y="201">7 Oct</text><text x="476" y="201">3.90</text>
+    <text x="26" y="241">1045</text><text x="86" y="241">Plums</text><text x="216" y="241">Fruit</text><text x="306" y="241">6 Oct</text><text x="386" y="241">8 Oct</text><text x="476" y="241">3.70</text>
+  </g>
+
+  <!-- which method catches what -->
+  <g font-size="13" font-weight="700">
+    <rect x="546" y="104" width="86" height="24" rx="3" fill="#000"/>
+    <text x="589" y="121" fill="#fff" text-anchor="middle">rule-based</text>
+    <rect x="546" y="144" width="86" height="24" rx="3" fill="#000"/>
+    <text x="589" y="161" fill="#fff" text-anchor="middle">statistical</text>
+    <rect x="546" y="184" width="86" height="24" rx="3" fill="#000"/>
+    <text x="589" y="201" fill="#fff" text-anchor="middle">LLM</text>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="'Helvetica Neue', Arial, sans-serif">
+  <rect width="640" height="400" fill="#f3f4f1"/>
+  <rect x="24" y="24" width="592" height="352" fill="none" stroke="#c9cdc5" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="320" y="206" text-anchor="middle" font-size="20" fill="#7a8285">Photos for Project 1 coming soon</text>
+</svg>

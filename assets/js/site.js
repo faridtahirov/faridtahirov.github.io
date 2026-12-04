@@ -93,6 +93,9 @@
   if (header) renderHeader(header, currentPage);
   if (footer) renderFooter(footer);
 
-  // Other scripts (the game) can reuse the repository link
-  window.SITE_REPO_URL = repoUrl;
+  // Any link marked with data-repo-link points to the repository
+  var repoLinks = document.querySelectorAll("[data-repo-link]");
+  for (var i = 0; i < repoLinks.length; i++) {
+    repoLinks[i].href = repoUrl;
+  }
 })();
