@@ -1,0 +1,368 @@
+/* Résumé game page */
+
+.game-intro {
+  padding-bottom: var(--space-l);
+}
+
+.game-intro p {
+  max-width: 42rem;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: var(--space-l);
+  align-items: start;
+}
+
+/* ---------- Floor and canvas ---------- */
+
+.game__floor {
+  position: relative;
+  border: 3px solid var(--tape);
+  border-radius: var(--radius);
+  background: var(--floor);
+  cursor: pointer;
+}
+
+.game__floor:focus-visible {
+  outline: 3px solid var(--tape);
+  outline-offset: 4px;
+}
+
+.game__floor canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 620;
+}
+
+.game__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-s);
+  background: rgba(226, 228, 223, 0.72);
+}
+
+.game__overlay[hidden] {
+  display: none;
+}
+
+.game__overlay-box {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+.game__overlay-box .button {
+  font-size: var(--step-1);
+}
+
+.game__toast {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  margin: 0;
+  padding: 0.45em 0.9em;
+  transform: translateX(-50%);
+  font-weight: 600;
+  color: #fff;
+  background: var(--tape);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.game__toast[hidden] {
+  display: none;
+}
+
+/* ---------- Buttons under the floor ---------- */
+
+.game__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-s);
+}
+
+.game__controls .keys-hint {
+  margin: 0 0 0 auto;
+}
+
+.keys-hint {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.4em;
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: center;
+  color: var(--tape);
+  background: var(--surface);
+  border: 1.5px solid var(--tape);
+  border-bottom-width: 3px;
+  border-radius: 3px;
+}
+
+.button--small {
+  min-height: 2.25rem;
+  padding: 0.3em 0.75em;
+  font-size: var(--step--1);
+}
+
+/* touch buttons: shown on phones and tablets only */
+.dpad {
+  display: none;
+  grid-template-columns: repeat(3, 4rem);
+  grid-template-rows: repeat(2, 4rem);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: var(--space-m);
+}
+
+.dpad button {
+  font-size: 1.25rem;
+  color: var(--tape);
+  background: var(--marker);
+  border: 2px solid var(--tape);
+  border-radius: var(--radius);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dpad button:active {
+  background: var(--marker-deep);
+}
+
+.dpad__up { grid-area: up; }
+.dpad__left { grid-area: left; }
+.dpad__down { grid-area: down; }
+.dpad__right { grid-area: right; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .dpad {
+    display: grid;
+  }
+
+  .keys-hint {
+    display: none;
+  }
+}
+
+/* ---------- The EV3 brick: screen and status light ---------- */
+
+.brick {
+  padding: 1rem 1rem 1.1rem;
+  background: var(--surface);
+  border: 2px solid var(--tape);
+  border-radius: 14px;
+}
+
+.lcd {
+  padding: 0.55rem 0.8rem;
+  font-family: var(--font-lcd);
+  font-size: 1.55rem;
+  line-height: 1.05;
+  color: var(--lcd-ink);
+  background: var(--lcd);
+  border: 2px solid var(--tape);
+  border-radius: 4px;
+}
+
+.lcd__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brick__button {
+  display: grid;
+  place-items: center;
+  margin-top: 1rem;
+}
+
+/* the light around the centre button: green = driving,
+   orange = autopilot, red = finished, like on a real EV3 */
+.status-light {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--ink-soft);
+  border-radius: 9px;
+  box-shadow: 0 0 0 5px #b8bdb5;
+  transition: box-shadow 0.2s;
+}
+
+.status-light[data-state="run"] {
+  box-shadow: 0 0 0 5px #2fb34a, 0 0 14px 6px rgba(47, 179, 74, 0.45);
+}
+
+.status-light[data-state="auto"] {
+  box-shadow: 0 0 0 5px #ff9418, 0 0 14px 6px rgba(255, 148, 24, 0.45);
+}
+
+.status-light[data-state="finish"] {
+  box-shadow: 0 0 0 5px var(--sensor), 0 0 14px 6px rgba(224, 38, 44, 0.45);
+}
+
+/* ---------- Result after the last marker ---------- */
+
+.game__result {
+  margin-top: var(--space-m);
+  padding: 1rem 1.1rem;
+  background: var(--marker);
+  border: 2px solid var(--tape);
+  border-radius: var(--radius);
+}
+
+.game__result:focus {
+  outline: none;
+}
+
+.game__result-title {
+  margin-bottom: 0.3em;
+  font-size: var(--step-2);
+}
+
+.game__result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.game__result .button:not(.button--plain) {
+  color: var(--marker);
+  background: var(--tape);
+}
+
+.game__result .button--plain:hover {
+  background: var(--surface);
+}
+
+/* ---------- Résumé list ---------- */
+
+.resume-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+  margin-bottom: var(--space-xs);
+}
+
+.resume-head h2 {
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.resume {
+  position: relative;
+  max-height: 34rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  counter-reset: entry;
+  border-top: 2px solid var(--tape);
+}
+
+.resume__entry {
+  position: relative;
+  padding: 0.85rem 0.25rem 0.85rem 2.6rem;
+  counter-increment: entry;
+}
+
+.resume__entry + .resume__entry {
+  border-top: 1px solid #c9cdc5;
+}
+
+.resume__entry::before {
+  content: counter(entry);
+  position: absolute;
+  top: 0.9rem;
+  left: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--marker);
+  border: 2px solid var(--tape);
+}
+
+.resume__entry h3 {
+  margin: 0 0 0.2em;
+  font-size: 1.05rem;
+}
+
+.resume__entry p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.resume__locked {
+  display: none;
+  color: var(--ink-soft);
+}
+
+/* while playing, entries stay hidden until their marker is scanned */
+.is-playing:not(.show-all) .resume__entry.is-locked > :not(.resume__locked) {
+  display: none;
+}
+
+.is-playing:not(.show-all) .resume__entry.is-locked .resume__locked {
+  display: block;
+}
+
+.is-playing:not(.show-all) .resume__entry.is-locked::before {
+  background: transparent;
+}
+
+.resume__entry.is-new {
+  animation: scanned 1.6s ease-out;
+}
+
+@keyframes scanned {
+  from {
+    background: rgba(255, 209, 0, 0.6);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 980px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brick {
+    max-width: 22rem;
+  }
+
+  .resume {
+    max-height: none;
+    overflow: visible;
+  }
+}
