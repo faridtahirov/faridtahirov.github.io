@@ -14,9 +14,9 @@
   <rect width="640" height="420" fill="url(#tiles)"/>
 
   <!-- black tape -->
-  <path d="M-20 262 H 420 C 520 262, 560 232, 660 168" fill="none" stroke="#000" stroke-width="28"/>
+  <path d="M-20 234 H 420 C 520 234, 560 204, 660 140" fill="none" stroke="#000" stroke-width="28"/>
 
-  <!-- robot facing right; the sensor rides on the top (left) edge of the tape -->
+  <!-- robot facing right; the sensor rides on the bottom (right) edge of the tape -->
   <g transform="translate(250 248) scale(2.4)">
     <circle cx="35" cy="0" r="12" fill="url(#glow)"/>
     <rect x="-20" y="-31" width="32" height="10" rx="3" fill="#000"/>
@@ -51,7 +51,7 @@
     <text x="24" y="150">Gyro sensor, port 2</text>
   </g>
   <g font-size="14.5" fill="#23292b" stroke="#e2e4df" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
-    <text x="372" y="332">The sensor rides on the left edge</text>
+    <text x="372" y="332">The sensor rides on the right edge</text>
     <text x="372" y="352">of the tape: half black, half floor.</text>
   </g>
 </svg>

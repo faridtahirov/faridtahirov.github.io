@@ -22,7 +22,7 @@ The game is based on Project 3, where our team programmed a LEGO EV3 robot to fo
 - The tape is a closed curve (Catmull-Rom spline) through 13 points.
 - The robot's color sensor is simulated: it returns a "reflected light" value from 6 (all tape) to 62 (all floor), like the real EV3 sensor does.
 - You drive with the arrow keys or WASD (on phones, with the buttons under the floor).
-- **Autopilot** follows the left edge of the tape with a PID controller, the same way our MakeCode program did:
+- **Autopilot** follows the edge of the tape with a controller like the one in our MakeCode program (ours was PD and followed the right edge; the game adds a small integral part and follows the left one):
 
 ```js
 error = light - middle                 // middle = halfway between tape and floor
@@ -57,7 +57,7 @@ left wheel = speed + turn, right wheel = speed - turn
     │   ├── home-hero.js  the robot that drives across the home page
     │   └── game/
     │       ├── track.js  the tape and the simulated color sensor
-    │       ├── robot.js  robot movement and the PID autopilot
+    │       ├── robot.js  robot movement and the autopilot
     │       └── game.js   input, game loop, drawing, résumé list
     ├── fonts/            Archivo and VT323 (+ their licenses)
     └── img/

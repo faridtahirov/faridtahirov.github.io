@@ -156,11 +156,12 @@
         <div class="project__body">
           <div class="project__text">
             <p>There were two tracks: a closed rectangle, and a harder one with 90-degree corners, junctions and dead ends. Hard-coding the route would only work for one of them, so our robot doesn't know the route at all. It follows the edge of the tape.</p>
-            <p>One color sensor at the front (port 3) measures how much light bounces back from the floor: little from the black tape, a lot from the floor around it. A PID controller compares that number with the value halfway between black and floor and steers the two motors, B on the left and C on the right. When the line disappears at a sharp corner, the robot turns on the spot until it finds it again. We added a gyro sensor on port 2 so that these turns are measured instead of guessed from the wheels.</p>
-            <pre class="code"><code>// the core of the loop, simplified
-light = sensors.color3.light(LightIntensityMode.Reflected)
-error = light - middle
-turn = KP * error + KI * integral + KD * (error - lastError)
+            <p>One color sensor at the front (port 3) measures how much light bounces back: little from the black tape, a lot from the floor. Before it starts, the robot turns left and right on the spot for a couple of seconds to calibrate, so it knows what black and floor look like under the light in that room.</p>
+            <p>Then a PD controller keeps the sensor on the right edge of the tape and steers the two motors, B on the left and C on the right. On straight parts the robot speeds up, in turns it slows down. If the sensor sees only floor for a moment, the line has turned: the robot backs up a little and, using the gyro sensor on port 2, turns left up to 135°, then right, and at a dead end it turns around completely.</p>
+            <pre class="code"><code>// from our MakeCode program, slightly shortened
+let error = (light - 50) * EDGE        // EDGE = -1: follow the right edge
+let turn = KP * error + KD * (error - lastError)
+let speed = Math.abs(error) &lt; 15 ? FAST_SPEED : SLOW_SPEED
 motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
             <h4>How it went</h4>
             <p>On the rectangle track the robot did the whole route: it wobbled a little from side to side, as edge followers do, but kept the line all the way and stopped at the end point.</p>
@@ -183,7 +184,7 @@ motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
             </figure>
             <figure class="project__figure">
               <img src="assets/img/projects/robot-top-view.svg" alt="Top view of the EV3 robot on black tape, with the color sensor on port 3, motor B on the left wheel, motor C on the right wheel and the gyro sensor on port 2 labeled." width="640" height="420" loading="lazy">
-              <figcaption>Where everything is connected. The sensor follows the left edge of the tape.</figcaption>
+              <figcaption>Where everything is connected. The sensor follows the right edge of the tape.</figcaption>
             </figure>
           </div>
         </div>
