@@ -112,19 +112,20 @@
       <!-- Project 2 -->
       <article class="stop project" id="project-2" data-marker="2" aria-labelledby="p2-title">
         <h3 class="project__title" id="p2-title">Project 2: Hour of Code</h3>
-        <p class="project__summary">An AI lesson for 7th and 8th graders at an ordinary school in Baku.</p>
+        <p class="project__summary">A one-hour lesson on programming and AI for 6th graders at School No. 269 in Baku.</p>
         <dl class="project__meta">
           <div><dt>Course</dt><dd>SITE 1101, team project</dd></div>
           <div><dt>Team</dt><dd>Farid, Raul, Yaroslav, Fakhraddin</dd></div>
+          <div><dt>Where</dt><dd>School No. 269, Baku, 6th grade</dd></div>
           <div><dt>Activity</dt><dd>AI for Oceans by Code.org, from the Hour of AI catalog</dd></div>
         </dl>
         <div class="project__body">
           <div class="project__text">
-            <p>Each team had to find a community and run an Hour of Code there. We chose an ordinary school in Baku, not one of the well-equipped ones, and prepared a one-hour lesson for 7th and 8th graders.</p>
-            <p>The plan changed several times before the lesson. The school has no projector, so the slides went. Then it turned out we could bring only one laptop, so instead of everyone coding at once, the students take turns while the rest follow on the whiteboard. Many of them already know some coding, so we also dropped the games meant for younger kids and made the lesson more serious.</p>
-            <p>Raul and I split the speaking part, in Azerbaijani. Mine covers algorithms, sequence and if/else through one example: a cash machine checking your PIN. Raul continues with loops and variables and then moves to AI: how a model learns from training data, and how bias gets into it. Yaroslav and Fakhraddin help the students at the laptop with AI for Oceans, where you train a model to tell fish from trash.</p>
+            <p>Each team had to find a community and run an Hour of Code there. We went to School No. 269 in Baku and taught a class of 6th graders. The four of us set up the room first, and Yaroslav put up a camera and filmed the lesson.</p>
+            <p>I opened: I introduced our team and asked the class a quick question, who knows what programming is. Then I explained it, moved on to algorithms, and used a cash machine as the example: taking money out of an ATM is an algorithm of four steps. From there I showed how a program makes decisions, first with if, then with else, then with both together.</p>
+            <p>Raul took over with the while loop and then explained what artificial intelligence is and how it learns. After that the students moved to the computers and tried AI for Oceans from the Hour of AI catalog. They trained a real model to tell fish from trash, and then taught it to sort fish by words like "happy" or "scary", which shows how a model picks up whatever its trainers teach it, including their bias.</p>
             <h4>What I learned</h4>
-            <p>Plan for the room you will actually get. Our first plan assumed a computer for every pair of students. The final one works with one laptop and a whiteboard, and it is simpler because of that.</p>
+            <p>We had prepared for the worst case: one laptop and no projector. The school turned out to have computers, laptops and a projector, so we could show our short presentation and let the students try everything themselves. Planning for less than you get costs nothing; the other way round can ruin a lesson.</p>
           </div>
           <div class="project__figures">
             <figure class="project__figure project__figure--video">
@@ -137,7 +138,7 @@
             </figure>
             <figure class="project__figure">
               <img src="assets/img/projects/atm-example.svg" alt="Flowchart of a cash machine: insert card, enter PIN, check if the PIN is correct, then choose amount and take cash, or try again." width="640" height="350" loading="lazy">
-              <figcaption>The cash machine example from my part of the lesson. One machine shows three ideas: sequence, if/else, and a loop.</figcaption>
+              <figcaption>The cash machine example from my part of the lesson: an algorithm in four steps, with if/else for the PIN check.</figcaption>
             </figure>
           </div>
         </div>
@@ -146,7 +147,7 @@
       <!-- Project 3 -->
       <article class="stop project" id="project-3" data-marker="3" aria-labelledby="p3-title">
         <h3 class="project__title" id="p3-title">Project 3: Robotics</h3>
-        <p class="project__summary">A LEGO Mindstorms EV3 robot that follows a black tape line by itself.</p>
+        <p class="project__summary">A LEGO Mindstorms EV3 robot that follows a black tape line by itself. It completed the rectangle track.</p>
         <dl class="project__meta">
           <div><dt>Course</dt><dd>SITE 1101, team project</dd></div>
           <div><dt>Robot</dt><dd>LEGO Mindstorms EV3</dd></div>
@@ -161,11 +162,14 @@ light = sensors.color3.light(LightIntensityMode.Reflected)
 error = light - middle
 turn = KP * error + KI * integral + KD * (error - lastError)
 motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
+            <h4>How it went</h4>
+            <p>On the rectangle track the robot did the whole route: it wobbled a little from side to side, as edge followers do, but kept the line all the way and stopped at the end point.</p>
+            <p>The hard track we didn't finish. The robot handled part of it, but there was still work to do on the corners and junctions, and that's where we ran out of lab time.</p>
             <h4>What went wrong</h4>
             <ul>
               <li>The first version zigzagged across the tape. The sensor sits far in front of the wheels, so every small turn swings it sideways a lot. We made the steering much softer.</li>
               <li>Another version spun in full circles right after the start, while calibrating. We changed the calibration to run for a fixed time instead of a fixed angle and put a timeout on every turn.</li>
-              <li>Getting the program onto the brick was a problem of its own. The MakeCode download kept hanging, and at one point the brick didn't show up on the computer at all.</li>
+              <li>We had three lab sessions: Monday, Wednesday and Monday again. In the last two, our EV3 brick stopped connecting: the computer didn't see it on the USB port, so we couldn't load the new program, and there was no other robot to use. That is why the hard track stayed unfinished.</li>
             </ul>
           </div>
           <div class="project__figures">
