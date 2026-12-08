@@ -8,9 +8,9 @@ My personal website, made as the individual project (Project 4) of SITE 1101, Pr
 
 | Page | File | What's on it |
 | --- | --- | --- |
-| Home | `index.html` | Photo, a short intro, links to everything else |
-| About | `about.html` | Background, qualifications, skills, activities |
-| Projects | `projects.html` | Project 1, Project 2 (Hour of Code), Project 3 (Robotics), Project 4 (this site) and my research project |
+| Home | `index.html` | Photo, a short intro, highlights of my achievements, this semester's projects |
+| About | `about.html` | Education, qualifications, research, certificates, skills, activities |
+| Projects | `projects.html` | My two research papers, then Project 1, Project 2 (Hour of Code), Project 3 (Robotics) and Project 4 (this site) |
 | Résumé game | `resume-game.html` | A small game: drive a line-following robot over markers to unlock my résumé |
 
 Every page has the same navigation bar and footer, with a link to this repository.

@@ -8,8 +8,29 @@
   scroll-margin-top: var(--space-m);
 }
 
-.project > h2 {
+.project-group + .project-group {
+  margin-top: var(--space-2xl);
+}
+
+.project-group__title {
+  margin-bottom: var(--space-l);
+  padding-bottom: 0.4rem;
+  border-bottom: 6px solid var(--tape);
+}
+
+.project-group__intro {
+  margin-top: calc(-1 * var(--space-m));
+  margin-bottom: var(--space-l);
+  color: var(--ink-soft);
+}
+
+.project__title {
   margin-bottom: 0.3em;
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
 }
 
 .project__summary {
@@ -44,8 +65,13 @@
   align-items: start;
 }
 
-.project__text h3 {
-  margin-top: var(--space-m);
+.project__text h4 {
+  margin: var(--space-m) 0 0.5em;
+  font-size: var(--step-1);
+  font-weight: 700;
+  font-stretch: var(--semi-wide);
+  line-height: 1.25;
+  color: var(--tape);
 }
 
 .project__text ul {

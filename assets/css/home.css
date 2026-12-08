@@ -65,8 +65,59 @@
   stroke-width: 22;
 }
 
-.home-work {
+/* Highlights: each item sits under a strip of black tape */
+.highlights {
   padding-top: var(--space-l);
+}
+
+.highlights__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-l) var(--space-m);
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights__list li {
+  padding-top: 0.9rem;
+  border-top: 6px solid var(--tape);
+}
+
+.highlights__list h3 {
+  margin-bottom: 0.35em;
+}
+
+.highlights__list p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.home-work {
+  padding-top: var(--space-2xl);
+}
+
+.home-work h2 {
+  font-size: var(--step-2);
+  margin-bottom: 0.25em;
+}
+
+.home-work__intro {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1000px) {
+  .highlights__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .highlights__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
 }
 
 .home-work__list {

@@ -185,3 +185,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Research papers: title first, where it was published or presented under it */
+.papers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+
+.papers article {
+  padding-top: 0.9rem;
+  border-top: 6px solid var(--tape);
+}
+
+.papers h3 {
+  margin-bottom: 0.4em;
+}
+
+.papers p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .papers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
