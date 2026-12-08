@@ -156,20 +156,21 @@
         <div class="project__body">
           <div class="project__text">
             <p>There were two tracks: a closed rectangle, and a harder one with 90-degree corners, junctions and dead ends. Hard-coding the route would only work for one of them, so our robot doesn't know the route at all. It follows the edge of the tape.</p>
-            <p>One color sensor at the front (port 3) measures how much light bounces back: little from the black tape, a lot from the floor. Before it starts, the robot turns left and right on the spot for a couple of seconds to calibrate, so it knows what black and floor look like under the light in that room.</p>
-            <p>Then a PD controller keeps the sensor on the right edge of the tape and steers the two motors, B on the left and C on the right. On straight parts the robot speeds up, in turns it slows down. If the sensor sees only floor for a moment, the line has turned: the robot backs up a little and, using the gyro sensor on port 2, turns left up to 135°, then right, and at a dead end it turns around completely.</p>
-            <pre class="code"><code>// from our MakeCode program, slightly shortened
-let error = (light - 50) * EDGE        // EDGE = -1: follow the right edge
-let turn = KP * error + KD * (error - lastError)
-let speed = Math.abs(error) &lt; 15 ? FAST_SPEED : SLOW_SPEED
+            <p>One color sensor at the front (port 3) measures how much light bounces back: little from the black tape, a lot from the floor. Before it starts, the robot turns left and right on the spot for about two seconds to calibrate, so it knows what black and floor look like under the light in that room. If the difference is too small, the brick shows "Weak contrast!" instead of driving off blind.</p>
+            <p>Then a PID controller keeps the sensor on the left edge of the tape and steers the two motors, B on the left and C on the right. The derivative part is smoothed and the integral part is reset in sharp turns, which is what finally stopped the wobbling. The speed follows the error: up to 22% on straight parts, down to 11% in curves.</p>
+            <p>If the sensor sees only floor for 0.14 seconds, the line has turned. The robot backs up a little and, using the gyro sensor on port 2, sweeps up to 135° to one side and then 165° to the other until it finds the tape again. If the gyro doesn't respond, it measures the turn from wheel rotation instead. After two dead ends in a row it stops, shows FINISH and turns its status light red.</p>
+            <pre class="code"><code>// from our MakeCode program (v6), slightly shortened
+const err = (n - 50) * EDGE            // EDGE = 1: follow the left edge
+filteredD = filteredD + D_FILTER * (err - lastErr - filteredD)
+const turn = clamp(KP * err + KI * integral + KD * filteredD, -MAX_TURN, MAX_TURN)
 motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
             <h4>How it went</h4>
             <p>On the rectangle track the robot did the whole route: it wobbled a little from side to side, as edge followers do, but kept the line all the way and stopped at the end point.</p>
             <p>The hard track we didn't finish. The robot handled part of it, but there was still work to do on the corners and junctions, and that's where we ran out of lab time.</p>
             <h4>What went wrong</h4>
             <ul>
-              <li>The first version zigzagged across the tape. The sensor sits far in front of the wheels, so every small turn swings it sideways a lot. We made the steering much softer.</li>
-              <li>Another version spun in full circles right after the start, while calibrating. We changed the calibration to run for a fixed time instead of a fixed angle and put a timeout on every turn.</li>
+              <li>The first versions zigzagged across the tape. The sensor sits far in front of the wheels, so every small turn swings it sideways a lot. We made the steering much softer and smoothed the derivative part.</li>
+              <li>Another version spun in full circles right after the start, while calibrating. We changed the calibration to run for a fixed time instead of a fixed angle and put a 4-second timeout on every turn.</li>
               <li>We had three lab sessions: Monday, Wednesday and Monday again. In the last two, our EV3 brick stopped connecting: the computer didn't see it on the USB port, so we couldn't load the new program, and there was no other robot to use. That is why the hard track stayed unfinished.</li>
             </ul>
           </div>
@@ -184,7 +185,7 @@ motors.largeBC.tank(speed + turn, speed - turn)</code></pre>
             </figure>
             <figure class="project__figure">
               <img src="assets/img/projects/robot-top-view.svg" alt="Top view of the EV3 robot on black tape, with the color sensor on port 3, motor B on the left wheel, motor C on the right wheel and the gyro sensor on port 2 labeled." width="640" height="420" loading="lazy">
-              <figcaption>Where everything is connected. The sensor follows the right edge of the tape.</figcaption>
+              <figcaption>Where everything is connected. The sensor follows the left edge of the tape.</figcaption>
             </figure>
           </div>
         </div>
