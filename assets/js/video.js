@@ -9,6 +9,14 @@
   var covers = document.querySelectorAll("[data-youtube]");
 
   Array.prototype.forEach.call(covers, function (cover) {
+    // if the thumbnail can't load, keep a plain black box with the play button
+    var thumb = cover.querySelector("img");
+    if (thumb) {
+      thumb.addEventListener("error", function () {
+        thumb.style.visibility = "hidden";
+      });
+    }
+
     cover.addEventListener("click", function (event) {
       event.preventDefault();
       var frame = document.createElement("iframe");

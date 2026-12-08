@@ -124,6 +124,37 @@
   opacity: 0.92;
 }
 
+.project__figures {
+  display: grid;
+  gap: var(--space-l);
+}
+
+/* play button drawn over YouTube thumbnails */
+.video__cover--thumb::before,
+.video__cover--thumb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.video__cover--thumb::before {
+  width: 4.25rem;
+  height: 4.25rem;
+  margin: -2.125rem 0 0 -2.125rem;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 50%;
+}
+
+.video__cover--thumb::after {
+  width: 1.4rem;
+  height: 1.6rem;
+  margin: -0.8rem 0 0 -0.5rem;
+  background: var(--marker);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
 /* Code sample: light text on black tape */
 .code {
   margin: var(--space-m) 0;
